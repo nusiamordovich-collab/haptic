@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haptic</title>
+<meta name="description" content="haptic — создай рельефный отпечаток фотографии в бетоне, камне, глине или пластилине. Проект Насти Мордович.">
+<link rel="icon" href="haptic-stones.png">
+<link rel="stylesheet" href="style.css">
+<header><a id="back" href="#home">haptic</a><div><button id="ru">ru</button> / <button id="en">en</button></div></header>
+<main id="home">
+<nav>
+<a href="#library"><span data-t="библиотека|library"></span></a>
+<a href="#create"><span data-t="создать|create"></span></a>
+<a href="#about"><span data-t="обо мне|about me"></span></a>
+</nav></main>
+<main id="about" hidden>
+<img src="haptic-avatar.jpg" alt="Nastya Mordovich">
+<div><p data-t="Настя Мордович —|Nastya Mordovich —"></p>
+<p data-t="графический дизайнер, художник|graphic designer, artist"></p>
+<br><br>
+<a href="mailto:nastya.mordovich@yandex.com">nastya.mordovich@yandex.com</a><br>
+<a href="https://t.me/NMordovich">@NMordovich</a></div>
+</main>
+<main id="create" hidden>
+<section>
+<div id="area"><div id="frame">
+<canvas id="art" hidden></canvas>
+<button id="upload" data-t="загрузить фото|upload photo"></button>
+</div></div>
+<input type="file" multiple accept="image/jpeg,image/webp,image/avif" id="files" hidden>
+<div class="tools"><button id="full" data-t="на весь экран|full screen"></button>
+<button id="add" hidden data-t="добавить фото|add photo"></button></div>
+</section>
+<aside>
+<div class="row size"><span data-t="размер холста|canvas size"></span>
+<div><input id="width" type="number" aria-label="width" min="64" max="4096" value="1600"> × <input id="height" type="number" aria-label="height" min="64" max="4096" value="1200"></div></div>
+<div id="layers" hidden>
+<div class="row"><label for="layer" data-t="фото|photo"></label><select id="layer"></select><button id="remove" data-t="удалить|remove"></button></div>
+<label data-t="масштаб|scale" for="scale"></label><input id="scale" type="range" min="5" max="400">
+<label data-t="поворот|rotation" for="rotation"></label><input id="rotation" type="range" min="-180" max="180">
+</div>
+<div id="materials">
+<button data-t="бетон|concrete"></button><button data-t="камень|stone"></button>
+<button data-t="глина|clay"></button><button data-t="пластилин|plasticine"></button>
+</div>
+<div class="controls">
+<label for="color" data-t="цвет|color"></label><input type="color" id="color">
+<label for="depth" data-t="глубина|depth"></label><input type="range" id="depth">
+<label for="texture" data-t="фактура|texture"></label><input type="range" id="texture">
+<label for="soft" data-t="мягкость|softness"></label><input type="range" id="soft">
+<label for="invert" data-t="инверсия|invert"></label><input type="checkbox" id="invert">
+<label for="light" data-t="свет|light"></label><button id="light" role="slider" aria-valuemin="0" aria-valuemax="360"><i></i></button>
+</div>
+<div class="actions">
+<button id="random" data-t="случайная фактура|random texture"></button>
+<button id="download" data-t="скачать|download"></button>
+</div>
+</aside></main>
+<main id="library" hidden><p id="status"></p><div id="grid"></div></main>
+<dialog id="viewer"><button id="close" data-t="закрыть|close"></button><img id="large" alt=""></dialog>
+<dialog id="message"><p id="notice"></p><form method="dialog"><button>ok</button></form></dialog>
+<script src="relief.js"></script><script src="app.js"></script></html>
+
+
